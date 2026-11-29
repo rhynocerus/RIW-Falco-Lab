@@ -3,7 +3,7 @@
 **Evaluación reproducible de Falco Security en Linux Mint**
 
 **Autor:** Luis Alvarado | RHYNUS Interactive Works  
-**Estado:** borrador técnico privado, pendiente de revisión y autorización de publicación.
+**Estado:** Proyecto público · Evaluación técnica inicial.
 
 ## Entorno
 - Linux Mint 22.1; kernel 6.8.0-151-generic (x86_64).
@@ -32,4 +32,6 @@ No son resultados de un benchmark prolongado.
 - Una detección positiva no demuestra cobertura integral frente a amenazas.
 
 ## Protección de datos y próximos pasos
-Los registros originales permanecen exclusivamente en el equipo local. Pendientes: informe detallado, evidencias anonimizadas, capturas revisadas y aprobación final. No se ha realizado un fork ni modificado el código de Falco.
+Los registros originales permanecen exclusivamente en el equipo local. El informe técnico y las cuatro capturas anonimizadas están disponibles en este repositorio público. No se ha realizado un fork ni modificado el código de Falco.
+
+**Documentación:** [Informe técnico](docs/INFORME-TECNICO.md) · [Capturas revisadas](capturas/).
