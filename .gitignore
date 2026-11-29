@@ -1,0 +1,10 @@
+evidencias-privadas/
+**/evidencias-privadas/
+*.log
+*.journal
+*.pcap
+*.pcapng
+.env
+.env.*
+*.key
+*.pem
