@@ -2,7 +2,7 @@
 
 **Autor:** Luis Alvarado | RHYNUS Interactive Works (RIW)  
 **Fecha de ensayo:** 29 de noviembre de 2026  
-**Estado:** revisión privada, no aprobado para publicación pública  
+**Estado:** Proyecto público · Evaluación técnica inicial  
 **Alcance:** instalación y prueba funcional local de Falco Security en Linux Mint.
 
 ## 1. Objetivo y límites
@@ -65,7 +65,7 @@ Captura: [04 · Recursos](../capturas/04-falco-recursos.png).
 
 ## 7. Privacidad, integridad y publicación
 
-Las capturas se recortaron para excluir cabeceras del terminal, nombre del usuario y detalles de hardware no pertinentes. La captura 03 muestra una síntesis verificable del evento; el registro completo permanece local. No deben subirse `evidencias-privadas/`, tokens, rutas personales ni volcados sin revisión. La publicación pública exige una autorización separada.
+Las capturas se recortaron para excluir cabeceras del terminal, nombre del usuario y detalles de hardware no pertinentes. La captura 03 muestra una síntesis verificable del evento; el registro completo permanece local. No deben subirse `evidencias-privadas/`, tokens, rutas personales ni volcados sin revisión. La publicación pública del repositorio fue autorizada. Cualquier nueva evidencia debe revisarse antes de incorporarla.
 
 ## 8. Conclusión
 
