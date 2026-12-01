@@ -70,3 +70,15 @@ Las capturas se recortaron para excluir cabeceras del terminal, nombre del usuar
 ## 8. Conclusión
 
 **Prueba funcional satisfactoria dentro de su alcance:** Falco se mantuvo activo con modern eBPF, su endpoint de salud respondió en loopback y una regla temporal detectó la ejecución benigna prevista. El resultado justifica ampliar el laboratorio, pero no acredita protección integral ni rendimiento general del sistema.
+
+## 9. Seguimiento: alerta de integridad de logs durante mantenimiento (1 de diciembre de 2026)
+
+**Contexto:** tras una actualización de 97 paquetes mediante `sudo apt upgrade`, se consultó el estado de Falco y su registro reciente. La simulación previa indicaba 0 paquetes nuevos, 0 eliminaciones y 0 retenidos. La actualización incluyó bibliotecas del sistema, navegadores, NetworkManager y Grafana. No se realizó `autoremove`.
+
+**Evento observado:** el servicio `falco-modern-bpf` respondió `active`. En `journalctl -u falco-modern-bpf --since "1 hour ago" --no-pager -n 25` apareció una advertencia con mensaje `Log files were tampered`, asociada a `/var/log/mintsystem.log`, evento `openat`, proceso `mint-adjust.py`, ejecutable `/usr/bin/python3.12`, proceso padre `mintsystem.post` y usuario efectivo `root`. La alerta por sí sola no prueba borrado ni alteración maliciosa del registro.
+
+**Verificación de procedencia:** `dpkg -S /usr/lib/linuxmint/mintsystem/mint-adjust.py` devolvió `mintsystem: /usr/lib/linuxmint/mintsystem/mint-adjust.py`. Esto confirma la pertenencia de esa ruta al paquete instalado, no la integridad del contenido ejecutado.
+
+**Evaluación provisional:** actividad de mantenimiento legítima **probable**, compatible con una alerta contextual o falso positivo. No se ha demostrado una intrusión ni se ha completado la verificación de integridad del paquete. Queda pendiente ejecutar y revisar `sudo dpkg -V mintsystem`; también conviene correlacionar el evento con los registros de instalación si se desea cerrar el caso formalmente.
+
+**Decisión defensiva:** mantener las reglas de Falco activas; no introducir excepciones ni desactivar la detección. Se documenta el caso con datos técnicos mínimos, sin publicar volcados completos del sistema ni información sensible.
