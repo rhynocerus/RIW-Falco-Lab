@@ -35,3 +35,7 @@ No son resultados de un benchmark prolongado.
 Los registros originales permanecen exclusivamente en el equipo local. El informe técnico y las cuatro capturas anonimizadas están disponibles en este repositorio público. No se ha realizado un fork ni modificado el código de Falco.
 
 **Documentación:** [Informe técnico](docs/INFORME-TECNICO.md) · [Capturas revisadas](capturas/).
+
+## Seguimiento de alertas (1 de diciembre de 2026)
+
+Durante una actualización de 97 paquetes, Falco permaneció activo y notificó `Log files were tampered` al observar `mint-adjust.py` abriendo `/var/log/mintsystem.log`. `dpkg -S` confirmó que el script pertenece al paquete `mintsystem`. **Clasificación provisional:** mantenimiento legítimo probable, todavía sin verificación de integridad completada. No se desactivaron reglas. Véase [análisis y evidencias](docs/INFORME-TECNICO.md#9-seguimiento-alerta-de-integridad-de-logs-durante-mantenimiento-1-de-diciembre-de-2026).
