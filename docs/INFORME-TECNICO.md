@@ -79,6 +79,8 @@ Las capturas se recortaron para excluir cabeceras del terminal, nombre del usuar
 
 **Verificación de procedencia:** `dpkg -S /usr/lib/linuxmint/mintsystem/mint-adjust.py` devolvió `mintsystem: /usr/lib/linuxmint/mintsystem/mint-adjust.py`. Esto confirma la pertenencia de esa ruta al paquete instalado, no la integridad del contenido ejecutado.
 
-**Evaluación provisional:** actividad de mantenimiento legítima **probable**, compatible con una alerta contextual o falso positivo. No se ha demostrado una intrusión ni se ha completado la verificación de integridad del paquete. Queda pendiente ejecutar y revisar `sudo dpkg -V mintsystem`; también conviene correlacionar el evento con los registros de instalación si se desea cerrar el caso formalmente.
+**Verificación adicional:** se ejecutó `sudo dpkg -V mintsystem` y no produjo salida, por lo que `dpkg` no detectó discrepancias en los archivos verificables del paquete según sus metadatos. Esta comprobación no equivale a una auditoría forense completa ni verifica por sí sola el contenido histórico del registro.
+
+**Clasificación actualizada:** actividad legítima de mantenimiento **probable**, con integridad del paquete verificada sin discrepancias detectadas; **probable falso positivo contextual** de la regla de Falco. No hay evidencia observada de manipulación maliciosa, aunque no se ha demostrado de forma concluyente la causa exacta del evento. La correlación adicional con los registros de instalación queda como mejora opcional.
 
 **Decisión defensiva:** mantener las reglas de Falco activas; no introducir excepciones ni desactivar la detección. Se documenta el caso con datos técnicos mínimos, sin publicar volcados completos del sistema ni información sensible.
